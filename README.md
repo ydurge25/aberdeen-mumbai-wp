@@ -79,6 +79,7 @@ aberdeen-mumbai/
 │   ├── template-tags.php           # aberdeen_render_program_card(), grid, breadcrumbs, JSON-LD
 │   ├── rest-programs.php           # GET /wp-json/programs/v1/list for Interactivity API
 │   ├── leads.php                   # Private lead_enquiry CPT + POST /wp-json/programs/v1/leads + WP Admin table
+│   ├── home-content.php            # Dynamic Home Page content manager + WP Admin page + REST API
 │   ├── tracking.php                # program_track_attr(), POST /wp-json/programs/v1/track, LOCK_EX logger, WP-Cron rotation
 │   └── seeder.php                  # WP-CLI `wp aberdeen seed` + Media Library sideloader
 ├── template-parts/
@@ -87,6 +88,7 @@ aberdeen-mumbai/
 │   └── lead-modal.php              # Register-your-interest popup + Thank You confirmation banner
 ├── src/
 │   ├── admin/                      # React (@wordpress/element) metabox source + custom CSS
+│   ├── home-admin/                 # React (@wordpress/element) Home Content Manager UI
 │   └── interactivity/              # @wordpress/interactivity store & REST filter actions
 ├── build/                          # Compiled production assets (committed)
 ├── assets/

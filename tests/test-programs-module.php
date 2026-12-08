@@ -227,6 +227,34 @@ if ( $lead_id > 0 ) {
 	wp_delete_post( $lead_id, true );
 }
 
+// 10. Dynamic Home Content admin save, permission check, & sanitization.
+$home_defaults = aberdeen_get_home_content();
+aberdeen_assert_true(
+	! empty( $home_defaults['hero_slides'][0]['headline'] ) && ! empty( $home_defaults['why_aberdeen']['cards'] ),
+	'aberdeen_get_home_content returns complete structured home sections'
+);
+
+wp_set_current_user( 0 );
+$unauth_home_req = new WP_REST_Request( 'POST', '/programs/v1/home-content' );
+$unauth_home_req->set_body( wp_json_encode( $home_defaults ) );
+$unauth_home_res = rest_do_request( $unauth_home_req );
+aberdeen_assert_true( 401 === $unauth_home_res->get_status() || 403 === $unauth_home_res->get_status(), 'POST /programs/v1/home-content rejects unauthenticated requests' );
+
+wp_set_current_user( 1 );
+$edited_home                             = $home_defaults;
+$edited_home['why_aberdeen']['heading']  = '<script>x</script>Why Aberdeen Dynamic';
+$admin_home_req = new WP_REST_Request( 'POST', '/programs/v1/home-content' );
+$admin_home_req->set_header( 'X-WP-Nonce', wp_create_nonce( 'wp_rest' ) );
+$admin_home_req->set_body( wp_json_encode( $edited_home ) );
+$admin_home_res  = rest_do_request( $admin_home_req );
+$saved_home      = aberdeen_get_home_content();
+aberdeen_assert_true(
+	200 === $admin_home_res->get_status() &&
+	'Why Aberdeen Dynamic' === $saved_home['why_aberdeen']['heading'],
+	'POST /programs/v1/home-content sanitizes and persists Home Content for admins'
+);
+delete_option( ABERDEEN_HOME_CONTENT_OPTION );
+
 echo "\nSummary: {$aberdeen_test_passes} passed, {$aberdeen_test_failures} failed.\n";
 if ( $aberdeen_test_failures > 0 ) {
 	exit( 1 );

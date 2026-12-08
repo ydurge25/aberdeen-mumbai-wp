@@ -13,6 +13,17 @@ const adminConfig = {
 	},
 };
 
+const homeAdminConfig = {
+	...defaultConfig,
+	entry: {
+		index: path.resolve( __dirname, 'src/home-admin/index.js' ),
+	},
+	output: {
+		...defaultConfig.output,
+		path: path.resolve( __dirname, 'build/home-admin' ),
+	},
+};
+
 const interactivityConfig = {
 	...defaultConfig,
 	entry: {
@@ -47,4 +58,4 @@ const interactivityConfig = {
 	],
 };
 
-module.exports = [ adminConfig, interactivityConfig ];
+module.exports = [ adminConfig, homeAdminConfig, interactivityConfig ];
