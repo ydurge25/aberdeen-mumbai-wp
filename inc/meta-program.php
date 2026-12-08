@@ -245,10 +245,10 @@ function aberdeen_enqueue_program_admin_assets( $hook_suffix ) {
 		return;
 	}
 
-	$build_dir = get_template_directory() . '/build';
-	$build_uri = get_template_directory_uri() . '/build';
+	$build_dir = get_template_directory() . '/build/admin';
+	$build_uri = get_template_directory_uri() . '/build/admin';
 
-	$asset_file = $build_dir . '/admin.asset.php';
+	$asset_file = $build_dir . '/index.asset.php';
 	$asset_data = file_exists( $asset_file )
 		? require $asset_file
 		: array(
@@ -258,10 +258,10 @@ function aberdeen_enqueue_program_admin_assets( $hook_suffix ) {
 
 	wp_enqueue_media();
 
-	if ( file_exists( $build_dir . '/admin.js' ) ) {
+	if ( file_exists( $build_dir . '/index.js' ) ) {
 		wp_enqueue_script(
 			'aberdeen-program-admin',
-			$build_uri . '/admin.js',
+			$build_uri . '/index.js',
 			$asset_data['dependencies'],
 			$asset_data['version'],
 			true
@@ -279,10 +279,10 @@ function aberdeen_enqueue_program_admin_assets( $hook_suffix ) {
 		);
 	}
 
-	if ( file_exists( $build_dir . '/admin.css' ) ) {
+	if ( file_exists( $build_dir . '/index.css' ) ) {
 		wp_enqueue_style(
 			'aberdeen-program-admin-style',
-			$build_uri . '/admin.css',
+			$build_uri . '/index.css',
 			array(),
 			$asset_data['version']
 		);
