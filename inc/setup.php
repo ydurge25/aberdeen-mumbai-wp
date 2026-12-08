@@ -66,6 +66,15 @@ function aberdeen_enqueue_frontend_assets() {
 		array( 'strategy' => 'defer', 'in_footer' => true )
 	);
 
+	wp_localize_script(
+		'aberdeen-main-js',
+		'aberdeenSiteConfig',
+		array(
+			'leadsEndpoint' => esc_url_raw( rest_url( 'programs/v1/leads' ) ),
+			'nonce'         => wp_create_nonce( 'wp_rest' ),
+		)
+	);
+
 	$tracker_js_path = get_template_directory() . '/assets/js/tracker.js';
 	$tracker_js_ver  = file_exists( $tracker_js_path ) ? (string) filemtime( $tracker_js_path ) : ABERDEEN_THEME_VERSION;
 

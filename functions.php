@@ -20,6 +20,7 @@ $aberdeen_includes = array(
 	'/inc/tracking.php',
 	'/inc/template-tags.php',
 	'/inc/rest-programs.php',
+	'/inc/leads.php',
 	'/inc/seeder.php',
 );
 

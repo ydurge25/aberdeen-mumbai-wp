@@ -173,6 +173,60 @@ $log_path = aberdeen_get_tracking_log_path();
 aberdeen_assert_true( file_exists( $log_path ) && filesize( $log_path ) > 0, 'Tracking log file created at uploads/logs/data-track.log' );
 aberdeen_assert_true( file_exists( dirname( $log_path ) . '/.htaccess' ) && file_exists( dirname( $log_path ) . '/index.php' ), 'Tracking log directory protected by .htaccess and index.php' );
 
+// 9. Lead Enquiry REST persistence & validation.
+$bad_lead_req = new WP_REST_Request( 'POST', '/programs/v1/leads' );
+$bad_lead_req->set_header( 'X-WP-Nonce', $nonce );
+$bad_lead_req->set_header( 'Content-Type', 'application/json' );
+$bad_lead_req->set_body(
+	wp_json_encode(
+		array(
+			'enquiringAs'   => 'student',
+			'levelInterest' => 'undergraduate',
+			'progInterest'  => 'bsc-computer-science-artificial-intelligence',
+			'firstName'     => 'Test',
+			'lastName'      => 'User',
+			'country'       => 'india',
+			'city'          => 'mumbai',
+			'phone'         => '+919999999999',
+			'email'         => 'not-an-email',
+		)
+	)
+);
+$bad_lead_res = rest_do_request( $bad_lead_req );
+aberdeen_assert_true( 400 === $bad_lead_res->get_status(), 'POST /programs/v1/leads rejects invalid email with 400' );
+
+$lead_req = new WP_REST_Request( 'POST', '/programs/v1/leads' );
+$lead_req->set_header( 'X-WP-Nonce', $nonce );
+$lead_req->set_header( 'Content-Type', 'application/json' );
+$lead_req->set_body(
+	wp_json_encode(
+		array(
+			'enquiringAs'   => 'student',
+			'levelInterest' => 'undergraduate',
+			'progInterest'  => 'bsc-computer-science-artificial-intelligence',
+			'firstName'     => 'Aarav',
+			'lastName'      => 'Mehta',
+			'country'       => 'india',
+			'city'          => 'mumbai',
+			'phone'         => '+919820012345',
+			'email'         => 'aarav.mehta@example.com',
+		)
+	)
+);
+$lead_res  = rest_do_request( $lead_req );
+$lead_data = $lead_res->get_data();
+$lead_id   = isset( $lead_data['leadId'] ) ? absint( $lead_data['leadId'] ) : 0;
+aberdeen_assert_true(
+	201 === $lead_res->get_status() &&
+	$lead_id > 0 &&
+	'lead_enquiry' === get_post_type( $lead_id ) &&
+	'aarav.mehta@example.com' === get_post_meta( $lead_id, '_lead_email', true ),
+	'POST /programs/v1/leads persists validated enquiry to WP Admin lead_enquiry CPT'
+);
+if ( $lead_id > 0 ) {
+	wp_delete_post( $lead_id, true );
+}
+
 echo "\nSummary: {$aberdeen_test_passes} passed, {$aberdeen_test_failures} failed.\n";
 if ( $aberdeen_test_failures > 0 ) {
 	exit( 1 );

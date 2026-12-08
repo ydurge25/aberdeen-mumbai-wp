@@ -123,10 +123,13 @@ $program_ids = aberdeen_get_cached_program_ids();
 					<a href="<?php echo esc_url( home_url( '/privacy-policy/' ) ); ?>"><?php esc_html_e( 'Privacy Policy', 'aberdeen-mumbai' ); ?></a>
 				</p>
 
+				<div class="form-error-banner" id="register-form-error" role="alert" hidden></div>
+
 				<div class="form-actions">
 					<button
 						type="submit"
 						class="btn btn--gold btn--submit"
+						id="register-submit-btn"
 						<?php echo program_track_attr( 'button', 'lead-form-submit', 'lead-modal', 'componentButton' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped ?>
 					>
 						<?php esc_html_e( 'Submit', 'aberdeen-mumbai' ); ?>

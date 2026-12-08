@@ -78,6 +78,7 @@ aberdeen-mumbai/
 │   ├── cache.php                   # Transient caching & automatic invalidation hooks
 │   ├── template-tags.php           # aberdeen_render_program_card(), grid, breadcrumbs, JSON-LD
 │   ├── rest-programs.php           # GET /wp-json/programs/v1/list for Interactivity API
+│   ├── leads.php                   # Private lead_enquiry CPT + POST /wp-json/programs/v1/leads + WP Admin table
 │   ├── tracking.php                # program_track_attr(), POST /wp-json/programs/v1/track, LOCK_EX logger, WP-Cron rotation
 │   └── seeder.php                  # WP-CLI `wp aberdeen seed` + Media Library sideloader
 ├── template-parts/

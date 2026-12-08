@@ -240,13 +240,30 @@
 		var form = document.getElementById( 'register-form' );
 		var formView = document.getElementById( 'modal-form-view' );
 		var successView = document.getElementById( 'modal-success-view' );
+		var errorBanner = document.getElementById( 'register-form-error' );
+		var submitBtn = document.getElementById( 'register-submit-btn' );
 
 		if ( ! form || ! formView || ! successView ) {
 			return;
 		}
 
+		function showError( message ) {
+			if ( errorBanner ) {
+				errorBanner.textContent = message;
+				errorBanner.removeAttribute( 'hidden' );
+			}
+		}
+
+		function clearError() {
+			if ( errorBanner ) {
+				errorBanner.textContent = '';
+				errorBanner.setAttribute( 'hidden', '' );
+			}
+		}
+
 		form.addEventListener( 'submit', function ( e ) {
 			e.preventDefault();
+			clearError();
 
 			var requiredInputs = form.querySelectorAll( '[required]' );
 			var isValid = true;
@@ -260,13 +277,78 @@
 				}
 			} );
 
+			var emailInput = form.querySelector( '#email-address' );
+			if (
+				emailInput &&
+				emailInput.value &&
+				! /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test( emailInput.value.trim() )
+			) {
+				isValid = false;
+				emailInput.style.borderColor = '#E53E3E';
+			}
+
 			if ( ! isValid ) {
+				showError( 'Please fill in all required fields accurately.' );
 				return;
 			}
 
-			formView.setAttribute( 'hidden', '' );
-			successView.removeAttribute( 'hidden' );
-			form.reset();
+			var config = window.aberdeenSiteConfig || {};
+			if ( ! config.leadsEndpoint ) {
+				formView.setAttribute( 'hidden', '' );
+				successView.removeAttribute( 'hidden' );
+				form.reset();
+				return;
+			}
+
+			var formData = new FormData( form );
+			var payload = {};
+			formData.forEach( function ( val, key ) {
+				payload[ key ] = String( val ).trim();
+			} );
+
+			var originalLabel = submitBtn ? submitBtn.textContent : 'Submit';
+			if ( submitBtn ) {
+				submitBtn.disabled = true;
+				submitBtn.textContent = 'Submitting...';
+			}
+
+			window
+				.fetch( config.leadsEndpoint, {
+					method: 'POST',
+					headers: {
+						'Content-Type': 'application/json',
+						'X-WP-Nonce': config.nonce || '',
+					},
+					credentials: 'same-origin',
+					body: JSON.stringify( payload ),
+				} )
+				.then( function ( response ) {
+					return response.json().then( function ( data ) {
+						if ( ! response.ok ) {
+							throw new Error(
+								( data && data.message ) ||
+									'Unable to submit your enquiry right now.'
+							);
+						}
+						return data;
+					} );
+				} )
+				.then( function () {
+					formView.setAttribute( 'hidden', '' );
+					successView.removeAttribute( 'hidden' );
+					form.reset();
+				} )
+				.catch( function ( err ) {
+					showError(
+						err.message || 'Unable to submit your enquiry right now.'
+					);
+				} )
+				.finally( function () {
+					if ( submitBtn ) {
+						submitBtn.disabled = false;
+						submitBtn.textContent = originalLabel;
+					}
+				} );
 		} );
 	}
 } )();

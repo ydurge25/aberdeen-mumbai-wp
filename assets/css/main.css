@@ -2158,3 +2158,18 @@ h6 {
   justify-content: space-between;
   gap: 16px;
 }
+
+.form-error-banner {
+  background-color: #FEF2F2;
+  color: #B91C1C;
+  border: 1px solid #FECACA;
+  border-radius: var(--radius-xs);
+  padding: 10px 14px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.btn--submit:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
