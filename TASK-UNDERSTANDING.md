@@ -5,18 +5,18 @@ I am building a custom, responsive WordPress classic theme (`aberdeen-mumbai`) f
 
 ---
 
-## 2. Task Breakdown & Order of Execution (8-Hour Estimate)
+## 2. Task Breakdown & Order of Execution
 
-| Order | Work Package | Est. Time | Details |
-| :--- | :--- | :--- | :--- |
-| 1 | Task Understanding & Git Setup | 0.5h | Read brief, initialize `main -> uat -> dev -> feature/programs-module`, write `TASK-UNDERSTANDING.md`. |
-| 2 | Theme Foundation & Static Port | 1.0h | Set up `aberdeen-mumbai` classic theme, `functions.php`, enqueue assets, port Home page, header, footer, lead modal, and thank-you banner. |
-| 3 | CPT, Taxonomy & Meta Registration | 0.75h | Register `program` CPT, `program-type` taxonomy (`Undergraduate`, `Postgraduate`), and `register_post_meta()` fields with REST schema & sanitization. |
-| 4 | React Admin Metabox UI (`@wordpress/element`) | 1.5h | Configure `@wordpress/scripts`, build custom-styled React metabox (Academic Year, Duration, Content Sections repeater with add, remove, drag/button reorder, collapse/expand, `wp.media` picker) + nonce/capability save handler. |
-| 5 | Frontend Routing, Breadcrumbs & Reusable Card | 1.0h | Add priority-ordered rewrite rules for `/programmes`, `/programmes/{term}`, `/programmes/{slug}`, activation flush, dynamic `<title>`, breadcrumbs, and `aberdeen_render_program_card()` / `template-parts/program-card.php`. |
-| 6 | Program Archive, Term Archive & Detail Page | 1.0h | Build `archive-program.php`, `taxonomy-program-type.php`, and `single-program.php` (detail layout, dynamic repeater sections, related programmes, Apply/Enquire CTAs, JSON-LD schema). |
-| 7 | Interactivity API Filter & REST Endpoint | 1.0h | Implement `GET /wp-json/programs/v1/list`, `data-wp-interactive` filter bar (`All / Undergraduate / Postgraduate`) with `history.pushState`, loading/empty states, and non-JS `<a href>` fallbacks. |
-| 8 | Click Tracking, Seeder, Tests & Docs | 1.25h | Build `program_track_attr()`, delegated frontend beacon/keepalive tracker, `POST /wp-json/programs/v1/track` with strict validation & `LOCK_EX` logging, WP-CLI seeder (10+ programs), unit tests, README, and DB/WXR export. |
+| Order | Work Package | Details |
+| :--- | :--- | :--- |
+| 1 | Task Understanding & Git Setup | Read brief, initialize `main -> uat -> dev -> feature/programs-module`, write `TASK-UNDERSTANDING.md`. |
+| 2 | Theme Foundation & Static Port | Set up `aberdeen-mumbai` classic theme, `functions.php`, enqueue assets, port Home page, header, footer, lead modal, and thank-you banner. |
+| 3 | CPT, Taxonomy & Meta Registration | Register `program` CPT, `program-type` taxonomy (`Undergraduate`, `Postgraduate`), and `register_post_meta()` fields with REST schema & sanitization. |
+| 4 | React Admin Metabox UI (`@wordpress/element`) | Configure `@wordpress/scripts`, build custom-styled React metabox (Academic Year, Duration, Content Sections repeater with add, remove, drag/button reorder, collapse/expand, `wp.media` picker) + nonce/capability save handler. |
+| 5 | Frontend Routing, Breadcrumbs & Reusable Card | Add priority-ordered rewrite rules for `/programmes`, `/programmes/{term}`, `/programmes/{slug}`, activation flush, dynamic `<title>`, breadcrumbs, and `aberdeen_render_program_card()` / `template-parts/program-card.php`. |
+| 6 | Program Archive, Term Archive & Detail Page | Build `archive-program.php`, `taxonomy-program-type.php`, and `single-program.php` (detail layout, dynamic repeater sections, related programmes, Apply/Enquire CTAs, JSON-LD schema). |
+| 7 | Interactivity API Filter & REST Endpoint | Implement `GET /wp-json/programs/v1/list`, `data-wp-interactive` filter bar (`All / Undergraduate / Postgraduate`) with `history.pushState`, loading/empty states, and non-JS `<a href>` fallbacks. |
+| 8 | Click Tracking, Seeder, Tests & Docs | Build `program_track_attr()`, delegated frontend beacon/keepalive tracker, `POST /wp-json/programs/v1/track` with strict validation & `LOCK_EX` logging, WP-CLI seeder (10+ programs), unit tests, README, and DB/WXR export. |
 
 ---
 
