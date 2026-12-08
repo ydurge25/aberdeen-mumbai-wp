@@ -12,6 +12,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+global $aberdeen_test_failures, $aberdeen_test_passes;
 $aberdeen_test_failures = 0;
 $aberdeen_test_passes   = 0;
 
