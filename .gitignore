@@ -1,0 +1,16 @@
+# Dependencies
+node_modules/
+vendor/
+
+# Logs & local artifacts
+*.log
+logs/
+wp-content/uploads/logs/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Note: build/ IS committed per README.md so the theme works out-of-the-box without running npm build.
